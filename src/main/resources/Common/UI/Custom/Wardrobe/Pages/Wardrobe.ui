@@ -144,6 +144,7 @@ Group {
 
           Group #Cosmetics {
             LayoutMode: TopScrolling;
+            FlexWeight: 1; // Modified by MyTale (2026-10-13): without this the grid overflows the frame
             ScrollbarStyle: $Common.@DefaultScrollbarStyle;
           }
 

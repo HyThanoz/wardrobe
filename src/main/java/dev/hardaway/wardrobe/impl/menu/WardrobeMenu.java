@@ -144,6 +144,11 @@ public class WardrobeMenu {
             cosmetic = Objects.requireNonNull(CosmeticAsset.getAssetMap().getAsset(worn.getCosmeticId())); // TODO: registry
         }
 
+        // Modified by MyTale (2026-10-24): the client can send any cosmetic id and any slot to the page,
+        // which only hides the button of cosmetics the player does not own. Only accept what the menu
+        // actually offers to this player.
+        if (!isSelectable(cosmetic)) return;
+
         if (cosmetic instanceof AppearanceCosmetic a) {
             Appearance appearance = a.getAppearance();
             List<String> options = List.of(appearance.collectVariants());
@@ -165,6 +170,22 @@ public class WardrobeMenu {
 
         wardrobe.setCosmetic(selectedSlot, new CosmeticSaveData(cosmetic.getId(), option, variant));
         wardrobe.rebuild();
+    }
+
+    // Modified by MyTale (2026-10-24): same permission check as the wear command, the cosmetic must be listed
+    // for the selected slot, and the slot must belong to a category this player can see.
+    private boolean isSelectable(dev.hardaway.wardrobe.api.cosmetic.Cosmetic cosmetic) {
+        if (!(cosmetic instanceof WardrobeCosmetic wc) || !wc.getProperties().hasPermission(playerId)) return false;
+
+        List<WardrobeCosmetic> listed = cosmeticMap.get(selectedSlot);
+        if (listed == null || !listed.contains(wc)) return false;
+
+        for (WardrobeCategory category : categories) {
+            for (WardrobeCosmeticSlot slot : slotMap.getOrDefault(category.getId(), List.of())) {
+                if (slot.getId().equals(selectedSlot)) return true;
+            }
+        }
+        return false;
     }
 
     public void toggleCosmeticType() {

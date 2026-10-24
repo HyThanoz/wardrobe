@@ -16,7 +16,7 @@
       "Url": "https://www.curseforge.com/members/tazer/projects"
     }
   ],
-  "ServerVersion": "~${hytale_version}",
+  "ServerVersion": ">=0.7.0 <0.8.0",
   "Dependencies": {
     "Hytale:AssetModule": "*",
     "Hytale:EntityModule": "*",
