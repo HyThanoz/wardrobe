@@ -34,6 +34,7 @@ public class WardrobeCommand extends AbstractPlayerCommand {
         this.addSubCommand(new WardrobeWearCommand());
         this.addSubCommand(new WardrobeClearCommand());
         this.addSubCommand(new WardrobeResetCommand());
+        this.addSubCommand(new WardrobeLinkCommand()); // Modified by MyTale (2026-11-26): source code link (AGPL s13)
     }
 
     @Override
