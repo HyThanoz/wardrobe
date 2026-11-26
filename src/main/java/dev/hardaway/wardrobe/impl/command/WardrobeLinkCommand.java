@@ -26,7 +26,7 @@ public class WardrobeLinkCommand extends AbstractPlayerCommand {
     @Override
     protected void execute(@Nonnull CommandContext context, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull PlayerRef playerRef, @Nonnull World world) {
         context.sendMessage(Message.join(
-                Message.raw("Wardrobe is free software (GNU AGPL v3.0). Source code: "),
+                Message.raw("Wardrobe is free software under the GNU AGPL v3.0. Source code at "),
                 Message.raw(SOURCE_URL).link(SOURCE_URL)
         ));
     }

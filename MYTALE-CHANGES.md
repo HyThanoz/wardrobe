@@ -13,6 +13,7 @@ License v3.0 (see `LICENSE`). Every changed line carries a `Modified by MyTale` 
 | 2026-10-24 | `gradle.properties` | `hytale_version` 0.6.3 → 0.7.4: 0.6.3 is no longer on maven.hytale.com, and production runs 0.7.4 |
 | 2026-10-24 | `build.gradle` | The `LICENSE` file is included in the jar |
 | 2026-11-26 | `src/main/java/dev/hardaway/wardrobe/impl/command/WardrobeLinkCommand.java`, `WardrobeCommand.java`, `server.lang` | New `/wardrobe link` subcommand: shows a link to the source code of this modified version (AGPL v3.0, section 13) |
+| 2026-11-26 | `build.gradle`, `gradle.properties` | Jar file named `<mod_version>-<build_number>` (`Wardrobe-0.3.5-4.jar`); the manifest version stays `0.3.5` |
 
 The mod version stays `0.3.5` on purpose: cosmetic packs that depend on Wardrobe check its version.
 
@@ -22,5 +23,4 @@ The mod version stays `0.3.5` on purpose: cosmetic packs that depend on Wardrobe
 ./gradlew jar
 ```
 
-Output: `build/libs/Wardrobe-0.3.5+0.7.4.jar`. On the MyTale server it is deployed as
-`Wardrobe-0.3.5-mytale.3.jar`.
+Output: `build/libs/Wardrobe-0.3.5-4.jar` (`mod_version`-`build_number`, see `gradle.properties`).
