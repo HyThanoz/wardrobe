@@ -1,6 +1,4 @@
 $Common = "../../Common.ui";
-$Buttons = "../../Common/Buttons.ui";
-$Container = "../../Common/Container.ui";
 $Sounds = "../../Sounds.ui";
 
 Group {

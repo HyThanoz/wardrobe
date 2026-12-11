@@ -7,7 +7,7 @@ Group {
   Button #Button {
     @Sounds = (
       Activate: (
-        SoundPath: $Sounds.@TilesActivate,
+        SoundPath: $Sounds.@CosmeticsTilesActivate,
         MinPitch: -0.04,
         MaxPitch: 0.04,
         Volume: 6

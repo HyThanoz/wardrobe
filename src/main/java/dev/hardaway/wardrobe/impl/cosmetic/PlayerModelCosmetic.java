@@ -115,6 +115,7 @@ public class PlayerModelCosmetic extends CosmeticAsset implements AppearanceCosm
                 model.getLight(),
                 model.getParticles(),
                 model.getTrails(),
+                model.getBlockCollisionEffects(), // Modified by MyTale (2026-12-10): Hytale 0.8.0 added this argument.
                 model.getPhysicsValues(),
                 model.getDetailBoxes(),
                 model.getPhobia(),

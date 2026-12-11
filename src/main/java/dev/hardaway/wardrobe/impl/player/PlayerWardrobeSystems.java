@@ -203,6 +203,7 @@ public class PlayerWardrobeSystems {
                     contextModel.getLight(),
                     contextModel.getParticles(),
                     contextModel.getTrails(),
+                    contextModel.getBlockCollisionEffects(), // Modified by MyTale (2026-12-10): Hytale 0.8.0 added this argument.
                     contextModel.getPhysicsValues(),
                     contextModel.getDetailBoxes(),
                     contextModel.getPhobia(),
